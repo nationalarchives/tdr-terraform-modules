@@ -1,12 +1,13 @@
 resource "aws_s3_bucket" "log_bucket" {
-  count         = var.access_logs == true && var.apply_resource == true ? 1 : 0
-  bucket        = "${local.bucket_name}-logs"
-  force_destroy = var.force_destroy
+  count            = var.access_logs == true && var.apply_resource == true ? 1 : 0
+  bucket           = local.log_bucket_name
+  force_destroy    = var.force_destroy
+  bucket_namespace = local.bucket_namespace
 
   tags = merge(
     local.s3_log_bucket_tags,
     tomap(
-      { "Name" = "${local.bucket_name}-logs" }
+      { "Name" = local.log_bucket_name }
     )
   )
 }
@@ -77,9 +78,10 @@ resource "aws_s3_bucket_policy" "log_bucket" {
 
 # This module is to be deprecated
 resource "aws_s3_bucket" "bucket" {
-  count         = var.apply_resource == true ? 1 : 0
-  bucket        = local.bucket_name
-  force_destroy = var.force_destroy
+  count            = var.apply_resource == true ? 1 : 0
+  bucket           = local.bucket_name
+  force_destroy    = var.force_destroy
+  bucket_namespace = local.bucket_namespace
   tags = merge(
     local.s3_bucket_tags,
     tomap(

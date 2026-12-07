@@ -187,3 +187,9 @@ variable "log_bucket_lifecycle_rules" {
   type        = any
   default     = []
 }
+
+variable "use_account_regional_namespace" {
+  description = "Set whether the created bucket should use the account regional namespace ('-{account}-{region}-an' suffix will be added to bucket names)"
+  default     = false
+  type        = bool
+}
