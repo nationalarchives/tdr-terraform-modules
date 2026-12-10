@@ -19,8 +19,8 @@
         "s3:ListBucket"
       ],
       "Resource" : [
-        "arn:aws:s3:::tdr-create-bulk-keycloak-users-${environment}",
-        "arn:aws:s3:::tdr-create-bulk-keycloak-users-${environment}/*"
+        "${bucket_arn}",
+        "${bucket_arn}/*"
       ]
     },
     {

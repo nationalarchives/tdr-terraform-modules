@@ -300,3 +300,15 @@ variable "api_export_connection_secret_arn" {
   description = "Arn of the Secrets Manager secret for the Event Bridge connection for the Consignment Api Export"
   default     = ""
 }
+
+variable "consignment_export_bucket_name" {
+  description = "S3 bucket used for consignment exports"
+  type        = string
+  default     = ""
+}
+
+variable "consignment_export_bucket_judgement_name" {
+  description = "S3 bucket used for judgment consignment exports"
+  type        = string
+  default     = ""
+}

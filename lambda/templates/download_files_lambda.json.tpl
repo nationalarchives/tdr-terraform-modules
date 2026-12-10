@@ -19,8 +19,8 @@
         "s3:ListBucket"
       ],
       "Resource" : [
-        "arn:aws:s3:::tdr-upload-files-cloudfront-dirty-${environment}",
-        "arn:aws:s3:::tdr-upload-files-cloudfront-dirty-${environment}/*"
+        "arn:aws:s3:::${upload_files_cloudfront_dirty_bucket_name}",
+        "arn:aws:s3:::${upload_files_cloudfront_dirty_bucket_name}/*"
       ]
     },
     {
