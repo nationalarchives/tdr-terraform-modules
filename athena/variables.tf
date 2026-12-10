@@ -20,6 +20,24 @@ variable "bucket" {
   default     = ""
 }
 
+variable "alb_log_bucket_name" {
+  description = "S3 bucket containing ALB logs queried by Athena"
+  type        = string
+  default     = ""
+}
+
+variable "cloudtrail_logs_bucket_name" {
+  description = "S3 bucket containing CloudTrail logs queried by Athena"
+  type        = string
+  default     = ""
+}
+
+variable "upload_files_cloudfront_dirty_log_bucket_name" {
+  description = "S3 bucket containing upload CloudFront logs queried by Athena"
+  type        = string
+  default     = ""
+}
+
 variable "queries" {
   description = "comma separated list of queries"
   default     = []

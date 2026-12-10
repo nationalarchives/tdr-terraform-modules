@@ -69,7 +69,7 @@ PARTITIONED BY (
 ROW FORMAT SERDE 'org.apache.hive.hcatalog.data.JsonSerDe'
 STORED AS INPUTFORMAT 'com.amazon.emr.cloudtrail.CloudTrailInputFormat'
 OUTPUTFORMAT 'org.apache.hadoop.hive.ql.io.HiveIgnoreKeyTextOutputFormat'
-LOCATION 's3://tna-cloudtrail-logs/AWSLogs/${org_id}/${account_id}'
+LOCATION 's3://${cloudtrail_logs_bucket_name}/AWSLogs/${org_id}/${account_id}'
 TBLPROPERTIES (
     'projection.enabled'='true',
     'projection.timestamp.format'='yyyy/MM/dd',
@@ -81,5 +81,5 @@ TBLPROPERTIES (
     'projection.accountid.values'='${account_id}',
     'projection.region.type'='enum',
     'projection.region.values'='eu-west-2',
-    'storage.location.template'='s3://tna-cloudtrail-logs/AWSLogs/${org_id}/${account_id}/CloudTrail/eu-west-2/$${timestamp}'
+    'storage.location.template'='s3://${cloudtrail_logs_bucket_name}/AWSLogs/${org_id}/${account_id}/CloudTrail/eu-west-2/$${timestamp}'
 );

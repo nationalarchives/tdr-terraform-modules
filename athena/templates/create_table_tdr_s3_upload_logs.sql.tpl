@@ -32,4 +32,4 @@ STORED AS INPUTFORMAT
 OUTPUTFORMAT
   'org.apache.hadoop.hive.ql.io.HiveIgnoreKeyTextOutputFormat'
 LOCATION
-  's3://tdr-upload-files-cloudfront-dirty-${environment}-logs/tdr-upload-files-cloudfront-dirty-${environment}/${account_id}'
+  's3://${upload_files_cloudfront_dirty_log_bucket_name}/tdr-upload-files-cloudfront-dirty-${environment}/${account_id}'

@@ -37,9 +37,12 @@ resource "aws_athena_named_query" "query" {
   workgroup = aws_athena_workgroup.workgroup.*.id[0]
   database  = aws_athena_database.data.*.name[0]
   query = templatefile("./tdr-terraform-modules/athena/templates/${element(var.queries[*], count.index)}.sql.tpl",
-    { account_id    = data.aws_caller_identity.current.account_id,
-      database_name = aws_athena_database.data.*.name[0],
-      environment   = var.environment,
-      org_id        = data.aws_organizations_organization.org.id
+    { account_id                                    = data.aws_caller_identity.current.account_id,
+      database_name                                 = aws_athena_database.data.*.name[0],
+      environment                                   = var.environment,
+      org_id                                        = data.aws_organizations_organization.org.id,
+      alb_log_bucket_name                           = var.alb_log_bucket_name,
+      cloudtrail_logs_bucket_name                   = var.cloudtrail_logs_bucket_name,
+      upload_files_cloudfront_dirty_log_bucket_name = var.upload_files_cloudfront_dirty_log_bucket_name
   })
 }

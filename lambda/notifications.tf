@@ -74,10 +74,12 @@ resource "aws_cloudwatch_log_group" "notifications_lambda_log_group" {
 resource "aws_iam_policy" "notifications_lambda_policy" {
   count = local.count_notifications
   policy = templatefile("${path.module}/templates/notifications_lambda.json.tpl", {
-    account_id  = data.aws_caller_identity.current.account_id,
-    environment = local.environment,
-    email       = "tdr-secops@nationalarchives.gov.uk",
-    kms_arn     = var.kms_key_arn,
+    account_id                               = data.aws_caller_identity.current.account_id,
+    environment                              = local.environment,
+    email                                    = "tdr-secops@nationalarchives.gov.uk",
+    kms_arn                                  = var.kms_key_arn,
+    consignment_export_bucket_name           = var.consignment_export_bucket_name,
+    consignment_export_bucket_judgement_name = var.consignment_export_bucket_judgement_name,
     parameter_names = jsonencode([
       "arn:aws:ssm:eu-west-2:${data.aws_caller_identity.current.account_id}:parameter${local.slack_notifications_webhook}",
       "arn:aws:ssm:eu-west-2:${data.aws_caller_identity.current.account_id}:parameter${local.slack_judgment_webhook}",
