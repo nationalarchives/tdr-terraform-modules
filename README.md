@@ -22,6 +22,7 @@ module "guardduty-s3" {
 * Application Load Balancer (ALB)
 * Athena
 * Certificate Manager
+* Self-signed certificate
 * CloudTrail
 * Config
 * GuardDuty
@@ -33,3 +34,26 @@ module "guardduty-s3" {
 * Simple Notification Service (SNS)
 * Simple Storage Service (S3)
 * Web Application Firewall (WAF) - should be upgraded to WAFv2 when supported by Terraform
+
+## Self-signed certificates
+
+The `self_signed_certificate` module creates a 14-day self-signed certificate
+and imports it into ACM without DNS validation. It is intended for temporary
+environments, such as disaster-recovery exercises. Clients will not trust the
+certificate unless it is explicitly trusted. Replace it with a publicly
+validated certificate when the environment is ready for use.
+
+```hcl
+module "self_signed_certificate" {
+  source      = "./tdr-terraform-modules/self_signed_certificate"
+  project     = "tdr"
+  function    = "example"
+  common_tags = local.common_tags
+  domain_name = "app.example.com"
+}
+```
+
+The ACM ARN is available as `module.self_signed_certificate.certificate_arn`.
+The generated private key is stored in Terraform state; protect access to the
+state accordingly. Imported ACM certificates are not automatically renewed
+by ACM.
