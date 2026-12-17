@@ -195,6 +195,6 @@ variable "use_account_regional_namespace" {
 }
 
 variable "bucket_owner_preferred" {
-  type = bool
+  type    = bool
   default = false
 }
