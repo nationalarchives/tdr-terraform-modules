@@ -193,3 +193,8 @@ variable "use_account_regional_namespace" {
   default     = false
   type        = bool
 }
+
+variable "bucket_owner_preferred" {
+  type = bool
+  default = false
+}
