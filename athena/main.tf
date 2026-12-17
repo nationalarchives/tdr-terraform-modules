@@ -43,6 +43,7 @@ resource "aws_athena_named_query" "query" {
       org_id                                        = data.aws_organizations_organization.org.id,
       alb_log_bucket_name                           = var.alb_log_bucket_name,
       cloudtrail_logs_bucket_name                   = var.cloudtrail_logs_bucket_name,
-      upload_files_cloudfront_dirty_log_bucket_name = var.upload_files_cloudfront_dirty_log_bucket_name
+      upload_files_cloudfront_dirty_log_bucket_name = var.upload_files_cloudfront_dirty_log_bucket_name,
+      upload_files_cloudfront_dirty_bucket_name     = var.upload_files_cloudfront_dirty_bucket_name
   })
 }

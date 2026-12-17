@@ -38,6 +38,12 @@ variable "upload_files_cloudfront_dirty_log_bucket_name" {
   default     = ""
 }
 
+variable "upload_files_cloudfront_dirty_bucket_name" {
+  description = "S3 bucket whose access logs are queried by Athena, used as the log object prefix"
+  type        = string
+  default     = ""
+}
+
 variable "queries" {
   description = "comma separated list of queries"
   default     = []
