@@ -21,6 +21,15 @@ resource "aws_s3_bucket_versioning" "log_bucket_versioning" {
   }
 }
 
+resource "aws_s3_bucket_ownership_controls" "s3_bucket_ownership" {
+  count  = var.bucket_owner_preferred == true ? 1 : 0
+  bucket = aws_s3_bucket.bucket[count.index].id
+
+  rule {
+    object_ownership = "BucketOwnerPreferred"
+  }
+}
+
 resource "aws_s3_bucket_ownership_controls" "s3_logs_ownership" {
   count  = var.access_logs == true && var.apply_resource == true ? 1 : 0
   bucket = aws_s3_bucket.log_bucket[count.index].id

@@ -187,3 +187,8 @@ variable "log_bucket_lifecycle_rules" {
   type        = any
   default     = []
 }
+
+variable "bucket_owner_preferred" {
+  type = bool
+  default = false
+}
