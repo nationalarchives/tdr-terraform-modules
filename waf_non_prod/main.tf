@@ -200,7 +200,7 @@ resource "aws_wafv2_web_acl" "waf" {
           not_statement {
             statement {
               regex_match_statement {
-                regex_string = "(^\\/graphql$|^\\/save-metadata$|^\\/consignment\\/.+\\/draft-metadata\\/upload$)"
+                regex_string = "(^\\/graphql$|^\\/save-metadata$|^\\/consignment\\/.+\\/draft-metadata\\/upload$|^\\/admin/realms/.*)"
 
                 field_to_match {
                   uri_path {}
