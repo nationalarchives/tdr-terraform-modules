@@ -204,6 +204,12 @@ variable "lambda_create_keycloak_user_api" {
   default = false
 }
 
+variable "keycloak_user_management_api_grant_invoke_permission" {
+  description = "Give the keycloak user management API permission to invoke the keycloak users api lambda"
+  default     = false
+  type        = bool
+}
+
 variable "lambda_create_keycloak_user_s3" {
   default = false
 }
