@@ -6,7 +6,13 @@ resource "aws_alb" "alb_module" {
 
   access_logs {
     bucket  = var.alb_log_bucket
-    prefix  = "${var.project}-${var.function}-${var.environment}"
+    prefix  = "${var.project}-${var.function}-${var.environment}/access_logs"
+    enabled = true
+  }
+
+  connection_logs {
+    bucket  = var.alb_log_bucket
+    prefix  = "${var.project}-${var.function}-${var.environment}/connection_logs"
     enabled = true
   }
 
