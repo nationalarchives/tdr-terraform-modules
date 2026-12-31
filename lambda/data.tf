@@ -1,10 +1,5 @@
 data "aws_caller_identity" "current" {}
 
-data "aws_ssm_parameter" "mgmt_account_number" {
-  count = var.project == "tdr" ? 1 : 0
-  name  = "/mgmt/management_account"
-}
-
 data "aws_ssm_parameter" "cloudfront_private_key_pem" {
   count = var.project == "tdr" && var.lambda_signed_cookies && local.environment != "mgmt" && local.environment != "sbox" ? 1 : 0
   name  = var.signing_private_key_ssm_param_name
