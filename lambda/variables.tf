@@ -318,3 +318,8 @@ variable "consignment_export_bucket_judgement_name" {
   type        = string
   default     = ""
 }
+
+variable "management_account" {
+  type    = string
+  default = ""
+}
